@@ -120,4 +120,37 @@
       `</a>`;
     document.body.appendChild(fc);
   }
+
+  // Smooth Section Entrance Reveal (with safe instant fallback)
+  const revealEls = Array.from(
+    document.querySelectorAll(
+      'main > section, main > div > section, .about-block, .villas-block, .contact-map-card, .flats-soldout-section, .error-card, .site-dark-cta'
+    )
+  );
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window && revealEls.length > 0) {
+    revealEls.forEach((el) => {
+      el.classList.add('section-reveal');
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+      }
+    });
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealEls.forEach((el) => {
+      if (!el.classList.contains('is-visible')) revObs.observe(el);
+    });
+    setTimeout(() => {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }, 900);
+  }
 })();

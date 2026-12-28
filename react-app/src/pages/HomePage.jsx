@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import FloatingContact from '../components/FloatingContact';
 import { TRUST_LOGOS } from '../data/projects';
 import { initHomeScroll } from '../lib/initHomeScroll';
+import { activateRouteStyle } from '../lib/routeStyle';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -16,14 +17,14 @@ const NAV_ITEMS = [
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    activateRouteStyle('home');
     document.title = 'NOVERA — TRUE REALITY | Hyderabad Real Estate';
     document.body.className = '';
     document.documentElement.className = '';
-    const link = document.getElementById('route-style');
-    if (link && link.getAttribute('href') !== '/styles/home.css') {
-      link.setAttribute('href', '/styles/home.css');
-    }
+  }, []);
+
+  useEffect(() => {
     const cleanup = initHomeScroll();
     return () => {
       if (typeof cleanup === 'function') cleanup();

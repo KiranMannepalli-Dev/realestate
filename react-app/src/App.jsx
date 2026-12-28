@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import PlotsPage from './pages/PlotsPage';
@@ -9,9 +9,9 @@ import AboutPage from './pages/AboutPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 
-function ScrollToTop() {
+function ScrollManager() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
@@ -19,25 +19,33 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [pathname, hash]);
   return null;
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/plots" element={<PlotsPage />} />
+      <Route path="/plots/:slug" element={<ProjectDetailPage />} />
+      <Route path="/flats" element={<FlatsPage />} />
+      <Route path="/villas" element={<VillasPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/plots" element={<PlotsPage />} />
-        <Route path="/plots/:slug" element={<ProjectDetailPage />} />
-        <Route path="/flats" element={<FlatsPage />} />
-        <Route path="/villas" element={<VillasPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <ScrollManager />
+      <AnimatedRoutes />
     </BrowserRouter>
   );
 }

@@ -1523,3 +1523,15 @@
       .fc-btn svg { width: 20px; height: 20px; }
       .fc-label { display: none; }
     }
+
+/* Smooth Home Route Entrance (never intermixes with interior styles) */
+.home-route-root {
+  animation: noveraHomeIn .36s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes noveraHomeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-route-root { animation: none; }
+}

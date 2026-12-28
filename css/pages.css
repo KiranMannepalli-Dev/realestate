@@ -3882,3 +3882,68 @@ body.proj-light-page .badge {
 @media print {
   .floating-contact { display: none; }
 }
+
+/* ==========================================================================
+   Smooth Page Transitions, Non-Intermixing Section Reveals & Upgraded 404
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  animation: noveraPageFade .32s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes noveraPageFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .45s cubic-bezier(.22, .61, .36, 1), transform .45s cubic-bezier(.22, .61, .36, 1);
+  will-change: opacity, transform;
+}
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+header.nav-wrap { isolation: isolate; }
+.site-dark-cta,
+footer.site-footer,
+main,
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.error-quick-links {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e7ecf3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.error-quick-links a {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f5f7fa;
+  border: 1px solid #dbe2ec;
+  color: #13284d;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.error-quick-links a:hover {
+  background: #13284d;
+  border-color: #13284d;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  .section-reveal { opacity: 1; transform: none; transition: none; }
+}
