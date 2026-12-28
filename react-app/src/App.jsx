@@ -1,0 +1,43 @@
+import React, { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import PlotsPage from './pages/PlotsPage';
+import FlatsPage from './pages/FlatsPage';
+import VillasPage from './pages/VillasPage';
+import ContactPage from './pages/ContactPage';
+import AboutPage from './pages/AboutPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/plots" element={<PlotsPage />} />
+        <Route path="/plots/:slug" element={<ProjectDetailPage />} />
+        <Route path="/flats" element={<FlatsPage />} />
+        <Route path="/villas" element={<VillasPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
