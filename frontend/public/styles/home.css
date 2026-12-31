@@ -1712,3 +1712,74 @@
     margin-top: -2px;
   }
 }
+
+/* 15 Natural Black Birds Flying Above the Building */
+.sky-birds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+.sky-bird {
+  position: absolute;
+  color: #000000;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+.sky-bird svg {
+  display: block;
+}
+.sky-bird .wing-l {
+  transform-origin: 20px 14px;
+  animation: noveraFlapL 0.78s ease-in-out infinite alternate;
+}
+.sky-bird .wing-r {
+  transform-origin: 20px 14px;
+  animation: noveraFlapR 0.78s ease-in-out infinite alternate;
+}
+.bird-1  { top: 14%; right: -4%;  animation: noveraFlyAcross 22s linear infinite -3s; }
+.bird-2  { top: 19%; right: -7%;  animation: noveraFlyAcross 25s linear infinite -6s; }
+.bird-3  { top: 10%; right: -5%;  animation: noveraFlyAcross 27s linear infinite -10s; }
+.bird-4  { top: 24%; right: -9%;  animation: noveraFlyAcross 23s linear infinite -14s; }
+.bird-5  { top: 16%; right: -3%;  animation: noveraFlyAcross 24s linear infinite -18s; }
+.bird-6  { top: 8%;  right: -8%;  animation: noveraFlyAcross 28s linear infinite -2s; }
+.bird-7  { top: 22%; right: -6%;  animation: noveraFlyAcross 21s linear infinite -8s; }
+.bird-8  { top: 12%; right: -10%; animation: noveraFlyAcross 29s linear infinite -12s; }
+.bird-9  { top: 26%; right: -4%;  animation: noveraFlyAcross 24s linear infinite -16s; }
+.bird-10 { top: 7%;  right: -7%;  animation: noveraFlyAcross 26s linear infinite -20s; }
+.bird-11 { top: 20%; right: -9%;  animation: noveraFlyAcross 23s linear infinite -5s; }
+.bird-12 { top: 15%; right: -5%;  animation: noveraFlyAcross 25s linear infinite -9s; }
+.bird-13 { top: 11%; right: -6%;  animation: noveraFlyAcross 27s linear infinite -15s; }
+.bird-14 { top: 25%; right: -8%;  animation: noveraFlyAcross 30s linear infinite -19s; }
+.bird-15 { top: 17%; right: -4%;  animation: noveraFlyAcross 22s linear infinite -21s; }
+
+.bird-2 .wing-l, .bird-2 .wing-r,
+.bird-8 .wing-l, .bird-8 .wing-r,
+.bird-14 .wing-l, .bird-14 .wing-r { animation-duration: 0.68s; }
+.bird-3 .wing-l, .bird-3 .wing-r,
+.bird-9 .wing-l, .bird-9 .wing-r,
+.bird-15 .wing-l, .bird-15 .wing-r { animation-duration: 0.88s; }
+.bird-4 .wing-l, .bird-4 .wing-r,
+.bird-10 .wing-l, .bird-10 .wing-r { animation-duration: 0.74s; }
+.bird-5 .wing-l, .bird-5 .wing-r,
+.bird-11 .wing-l, .bird-11 .wing-r { animation-duration: 0.84s; }
+
+@keyframes noveraFlapL {
+  0% { transform: rotate(-16deg) scaleY(1); }
+  100% { transform: rotate(22deg) scaleY(0.55); }
+}
+@keyframes noveraFlapR {
+  0% { transform: rotate(16deg) scaleY(1); }
+  100% { transform: rotate(-22deg) scaleY(0.55); }
+}
+@keyframes noveraFlyAcross {
+  0%   { transform: translate(0, 12px); opacity: 0; }
+  6%   { opacity: 1; }
+  50%  { transform: translate(-52vw, -18px); opacity: 1; }
+  94%  { opacity: 1; }
+  100% { transform: translate(-106vw, -42px); opacity: 0; }
+}

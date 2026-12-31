@@ -11,7 +11,7 @@ export default function HomePage(): React.JSX.Element {
   const [styleReady, setStyleReady] = useState<boolean>(() => isRouteStyleReady('home'));
 
   useLayoutEffect(() => {
-    document.title = 'NOVERA — TRUE REALITY | HMDA & DTCP Open Plots & Villas in Hyderabad';
+    document.title = 'NOVERA-TRUE REALITY | HMDA & DTCP Open Plots & Villas in Hyderabad';
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (meta) {
       meta.content =
@@ -27,7 +27,7 @@ export default function HomePage(): React.JSX.Element {
     const cleanup = initHomeScroll(() => {
       setLeaving(true);
       navTimer = window.setTimeout(() => {
-        navigate('/plots');
+        navigate('/plots', { state: { fromHomeScroll: true } });
       }, 90);
     });
     return () => {
@@ -52,6 +52,32 @@ export default function HomePage(): React.JSX.Element {
           <img alt="Hyderabad Real Estate — NOVERA TRUE REALITY" />
         </div>
         <div id="shade" />
+        <div className="sky-birds" aria-hidden="true">
+          {[
+            { id: 1, w: 20, h: 10 },
+            { id: 2, w: 17, h: 9 },
+            { id: 3, w: 15, h: 8 },
+            { id: 4, w: 13, h: 7 },
+            { id: 5, w: 18, h: 9 },
+            { id: 6, w: 14, h: 7 },
+            { id: 7, w: 19, h: 10 },
+            { id: 8, w: 12, h: 6 },
+            { id: 9, w: 16, h: 8 },
+            { id: 10, w: 14, h: 7 },
+            { id: 11, w: 17, h: 9 },
+            { id: 12, w: 13, h: 7 },
+            { id: 13, w: 15, h: 8 },
+            { id: 14, w: 11, h: 6 },
+            { id: 15, w: 16, h: 8 },
+          ].map((b) => (
+            <div className={`sky-bird bird-${b.id}`} key={b.id}>
+              <svg width={b.w} height={b.h} viewBox="0 0 40 20" fill="currentColor">
+                <path className="wing-l" d="M20 13 C15 6, 7 4, 1 9 C7 7, 14 9, 20 15 Z" />
+                <path className="wing-r" d="M20 13 C25 6, 33 4, 39 9 C33 7, 26 9, 20 15 Z" />
+              </svg>
+            </div>
+          ))}
+        </div>
         <div id="heroCity" className="ld">HYDERABAD</div>
       </div>
 
