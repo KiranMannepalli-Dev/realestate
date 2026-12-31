@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+Sitemap: https://www.noveratruereality.in/sitemap.xml
+Sitemap: https://www.noveratruereality.in/pages.xml
