@@ -1,24 +1,31 @@
 import type { ReactNode } from 'react';
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
-import { activateRouteStyle } from '../lib/routeStyle';
+import { activateRouteStyle, isRouteStyleReady } from '../lib/routeStyle';
 
 export interface LayoutProps {
   bodyClass?: string;
   activeSection?: string;
   title?: string;
+  description?: string;
   children: ReactNode;
 }
 
-export default function Layout({ bodyClass = '', activeSection, title, children }: LayoutProps) {
+export default function Layout({ bodyClass = '', activeSection, title, description, children }: LayoutProps) {
+  const [styleReady, setStyleReady] = useState<boolean>(() => isRouteStyleReady('pages'));
+
   useLayoutEffect(() => {
-    activateRouteStyle('pages');
     document.body.className = bodyClass;
     document.documentElement.className = bodyClass.includes('plots-bg-page') ? 'plots-bg-page' : '';
     if (title) document.title = title;
-  }, [bodyClass, title]);
+    if (description) {
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      if (meta) meta.content = description;
+    }
+    return activateRouteStyle('pages', () => setStyleReady(true));
+  }, [bodyClass, title, description]);
 
   useEffect(() => {
     const sections = Array.from(
@@ -68,7 +75,10 @@ export default function Layout({ bodyClass = '', activeSection, title, children 
 
   return (
     <>
-      <div className="page-transition-stage">
+      <div
+        className="page-transition-stage"
+        style={styleReady ? undefined : { opacity: 0, visibility: 'hidden' }}
+      >
         <Navbar activeSection={activeSection} />
         {children}
         <Footer />

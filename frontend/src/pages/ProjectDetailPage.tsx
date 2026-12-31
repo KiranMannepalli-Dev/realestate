@@ -24,6 +24,7 @@ export default function ProjectDetailPage(): React.JSX.Element {
       bodyClass={`proj-light-page ${project.heroClass}`.trim()}
       activeSection="/plots"
       title={project.pageTitle}
+      description={project.desc}
     >
       <div className="wrap">
         <section className="proj-hero has-hero-controls">

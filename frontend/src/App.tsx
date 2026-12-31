@@ -43,6 +43,10 @@ function AnimatedRoutes(): React.JSX.Element {
   );
 }
 
+if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+  window.history.replaceState(null, '', '/');
+}
+
 export default function App(): React.JSX.Element {
   return (
     <BrowserRouter>

@@ -7,11 +7,16 @@ import { PROJECTS, TRUST_LOGOS } from '../data/projects';
 
 export default function PlotsPage(): React.JSX.Element {
   return (
-    <Layout bodyClass="plots-bg-page" activeSection="/plots" title="Plots — NOVERA TRUE REALITY">
+    <Layout
+      bodyClass="plots-bg-page"
+      activeSection="/plots"
+      title="Open Plots in Hyderabad | HMDA & DTCP Approved — NOVERA TRUE REALITY"
+      description="Explore HMDA, DTCP & TG RERA approved open plots in Hyderabad across Bharat Future City, Yacharam, Shadnagar, Kadthal, and Indresham with clear title and spot registration."
+    >
       <section className="page-hero plots-banner-hero has-hero-controls">
         <HeroControls fallbackTo="/" backLabel="Back" closeLabel="Close and return to Home" />
         <h1><span className="t-navy">OPEN</span> <span className="t-gold">PLOTS</span></h1>
-        <p>Curated HMDA, DTCP &amp; TG RERA-approved residential plots across Hyderabad&apos;s highest-growth corridors — Future City, Yacharam, Kadthal, Shadnagar, and Indresham.</p>
+        <p>Verified HMDA, DTCP &amp; TG RERA approved open plots in Hyderabad&apos;s top growth areas — Future City, Yacharam, Kadthal, Shadnagar, and Indresham. Clear title &amp; spot registration.</p>
       </section>
 
       <main id="plots-content">

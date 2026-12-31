@@ -15,14 +15,19 @@ const HIGHLIGHTS: readonly string[] = [
 
 export default function VillasPage(): React.JSX.Element {
   return (
-    <Layout bodyClass="villas-light-page" activeSection="/villas" title="G+2 Duplex House — Villas | NOVERA TRUE REALITY">
+    <Layout
+      bodyClass="villas-light-page"
+      activeSection="/villas"
+      title="G+2 Duplex House for Sale in North Hyderabad | ₹1.40 Cr — NOVERA"
+      description="Independent G+2 Duplex Villa for sale on 160 Sq. Yards in North Hyderabad at ₹1.40 Cr. Modern elevation, spacious rooms, and direct site visit."
+    >
       <section className="villas-banner-hero has-hero-controls">
         <HeroControls fallbackTo="/" backLabel="Back" closeLabel="Close and return to Home" />
         <div className="villas-hero-inner">
           <div className="villas-hero-left">
             <h1>G+2 DUPLEX HOUSE</h1>
             <p>
-              A contemporary independent G+2 duplex villa built on a 160 sq.yd plot featuring modern architectural elevation with vertical facade detailing, covered balcony sit-out, internal staircase, spacious bright rooms, and concealed electrical work already in progress.
+              Brand-new independent G+2 duplex villa built on a 160 Sq. Yard plot in North Hyderabad. Includes modern front elevation, covered balcony sit-out, internal staircase, bright spacious rooms, and completed concealed electrical wiring.
             </p>
             <div className="villa-badges-row">
               <div className="villa-badge">

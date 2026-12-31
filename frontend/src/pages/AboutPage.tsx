@@ -76,13 +76,18 @@ const PROMISES: PromiseCard[] = [
 
 export default function AboutPage(): React.JSX.Element {
   return (
-    <Layout bodyClass="about-light-page" activeSection="/about" title="About Us — NOVERA TRUE REALITY">
+    <Layout
+      bodyClass="about-light-page"
+      activeSection="/about"
+      title="About Us | Trusted Hyderabad Real Estate — NOVERA TRUE REALITY"
+      description="Know about NOVERA — TRUE REALITY led by D. Venkatesh in Nizampet, Hyderabad. Trusted guidance for HMDA & DTCP approved open plots and independent duplex villas."
+    >
       <section className="about-banner-hero has-hero-controls">
         <HeroControls fallbackTo="/" backLabel="Back" closeLabel="Close and return to Home" />
         <div className="about-hero-inner villas-hero-left">
           <h1>ABOUT US</h1>
           <p>
-            NOVERA — TRUE REALITY is a Hyderabad-based real estate advisory dedicated to connecting families and investors with verified HMDA, DTCP, and TG RERA approved open plots and independent duplex villas. Every project we present is selected for clear title, strong infrastructure, and lasting appreciation across high-growth corridors including Future City, Yacharam, Kadthal, Shadnagar, and Indresham.
+            NOVERA — TRUE REALITY is a trusted Hyderabad real estate company helping families and investors buy verified HMDA, DTCP, and TG RERA approved open plots and independent duplex villas. Every project is checked for 100% clear title, good roads, and strong future value across Future City, Yacharam, Kadthal, Shadnagar, and Indresham.
           </p>
           <div className="villa-badges-row">
             <div className="villa-badge">

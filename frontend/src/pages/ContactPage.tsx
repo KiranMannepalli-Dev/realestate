@@ -50,7 +50,12 @@ export default function ContactPage(): React.JSX.Element {
   };
 
   return (
-    <Layout bodyClass="contact-light-page" activeSection="/contact" title="Contact Us — NOVERA TRUE REALITY">
+    <Layout
+      bodyClass="contact-light-page"
+      activeSection="/contact"
+      title="Contact Us & Book Site Visit | Hyderabad — NOVERA TRUE REALITY"
+      description="Call or WhatsApp D. Venkatesh at +91 88979 01867 for HMDA & DTCP approved open plots and villas in Hyderabad. Office at Nizampet, Hyderabad - 500090."
+    >
       <section className="contact-banner-hero has-hero-controls">
         <HeroControls fallbackTo="/" backLabel="Back" closeLabel="Close and return to Home" />
         <div className="about-hero-inner villas-hero-left">

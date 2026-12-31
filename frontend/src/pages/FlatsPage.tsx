@@ -6,7 +6,12 @@ import DarkCta from '../components/DarkCta';
 
 export default function FlatsPage(): React.JSX.Element {
   return (
-    <Layout bodyClass="flats-light-page" activeSection="/flats" title="Flats — Booking Filled | NOVERA TRUE REALITY">
+    <Layout
+      bodyClass="flats-light-page"
+      activeSection="/flats"
+      title="Flats in Hyderabad — Booking Filled | NOVERA TRUE REALITY"
+      description="All current flats are sold out. Join the priority waitlist for upcoming Hyderabad apartment launches or explore HMDA & DTCP approved open plots and villas."
+    >
       <section className="page-hero flats-banner-hero has-hero-controls">
         <HeroControls fallbackTo="/" backLabel="Back" closeLabel="Close and return to Home" />
         <h1>FLATS</h1>
