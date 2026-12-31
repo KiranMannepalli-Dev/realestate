@@ -12,7 +12,7 @@ import PopMessages from './components/PopMessages';
 import Preloader from './components/Preloader';
 
 function ScrollManager(): null {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
   useLayoutEffect(() => {
     if (hash) {
       const target = document.querySelector(hash);
@@ -22,7 +22,33 @@ function ScrollManager(): null {
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+
+    const navState = state as { fromHomeScroll?: boolean } | null;
+    if (!navState?.fromHomeScroll) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const stopInertia = (e: Event): void => {
+      e.preventDefault();
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('wheel', stopInertia, { passive: false });
+    window.addEventListener('touchmove', stopInertia, { passive: false });
+
+    const timer = window.setTimeout(() => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('wheel', stopInertia);
+      window.removeEventListener('touchmove', stopInertia);
+      window.scrollTo(0, 0);
+    }, 650);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('wheel', stopInertia);
+      window.removeEventListener('touchmove', stopInertia);
+    };
+  }, [pathname, hash, state]);
   return null;
 }
 
